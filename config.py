@@ -6,6 +6,10 @@ load_dotenv()
 
 class Config:
     DATABASE_URL = os.getenv("DATABASE_URL", "")
+
+    # Sentry error monitoring (leave SENTRY_DSN empty to disable)
+    SENTRY_DSN = os.getenv("SENTRY_DSN", "")
+    SENTRY_ENVIRONMENT = os.getenv("SENTRY_ENVIRONMENT", "development")
     
     # Resolve absolute paths to the server scripts
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))

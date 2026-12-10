@@ -4,7 +4,15 @@ import os
 from contextlib import AsyncExitStack
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+import sentry_sdk
 from config import config
+
+# Initialize Sentry once at startup; uncaught exceptions are reported via excepthook.
+# DSN and environment come from config/.env so local runs aren't tagged as production.
+sentry_sdk.init(
+    dsn=config.SENTRY_DSN or None,
+    environment=config.SENTRY_ENVIRONMENT,
+)
 
 class MCPOrchestrator:
     def __init__(self):
